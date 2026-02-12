@@ -9,6 +9,16 @@
 
 <body>
     <?php
+    trait Reviewable
+    {
+        public int $votes = 0;
+
+        public function addVote(): void
+        {
+            $this->votes++;
+        }
+    }
+
     class Genre
     {
         public string $name;
@@ -23,6 +33,8 @@
 
     class Movie
     {
+        use Reviewable;
+
         public string $title;
         public string $director;
         public int $year;
